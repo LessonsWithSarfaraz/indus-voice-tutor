@@ -4,6 +4,10 @@ A real-time streaming **multilingual voice & text AI tutor** built with **Sarvam
 
 **Live App:** https://indus-voice-tutor-342484969531.us-east1.run.app/
 
+## Live Demo
+
+![Indus Voice Tutor Live Demo](docs/demo.gif)
+
 ![Indus Voice Tutor Process Flow](docs/process-flow.png)
 
 ---
