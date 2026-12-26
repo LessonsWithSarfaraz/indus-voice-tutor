@@ -1554,6 +1554,13 @@
           </select>
         </label>
 
+        <button class="btn-icon" id="assessBtn" type="button" title="Check topic mastery (Sarvam Prism)" aria-label="Check mastery" disabled>
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M9 11l3 3L22 4" />
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          </svg>
+        </button>
+
         <div class="export-wrap">
           <button class="btn-icon" id="downloadChatBtn" type="button" title="Download conversation" aria-label="Download conversation" disabled>
             <svg class="icon" viewBox="0 0 24 24">
@@ -2265,11 +2272,45 @@
       statusPill.title = label;
     }
 
+    const assessBtn = document.getElementById("assessBtn");
+
     function setControlsEnabled(enabled) {
       micBtn.disabled = !enabled;
       textInput.disabled = !enabled;
       sendBtn.disabled = !enabled;
+      assessBtn.disabled = !enabled;
     }
+
+    assessBtn.addEventListener("click", async () => {
+      if (!currentSessionId) return;
+      if (!userApiKey && !serverKeyConfigured) {
+        showApiKeyModal("Add your Sarvam API key to run Mastery Check.");
+        return;
+      }
+      assessBtn.disabled = true;
+      setStatus("Assessing mastery (Sarvam Prism)...", "busy");
+      try {
+        const headers = { "Content-Type": "application/json" };
+        if (userApiKey) headers["X-Sarvam-Api-Key"] = userApiKey;
+        const res = await apiFetch("/api/assess", {
+          method: "POST",
+          headers,
+          body: JSON.stringify({ session_id: currentSessionId }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          setStatus(data.detail || `Error ${res.status}`, "error");
+          return;
+        }
+        const badge = data.ready_to_advance ? "Ready for next topic!" : "Keep practicing!";
+        appendMessage("assistant", `Mastery Check (Sarvam Prism): ${data.score}/5 — ${badge}`, "en-IN");
+        setStatus("Connected", "connected");
+      } catch {
+        setStatus("Could not run mastery check", "error");
+      } finally {
+        assessBtn.disabled = false;
+      }
+    });
 
     const LANG_OPTIONS = [
       ["en-IN", "English"],

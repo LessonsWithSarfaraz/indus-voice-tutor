@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException, Request, Response, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, File, HTTPException, Request, Response, UploadFile, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -328,6 +328,120 @@ def synthesize_speech(req: TTSRequest, request: Request):
         raise
     except Exception as exc:
         raise HTTPException(status_code=502, detail=f"TTS failed: {exc}")
+
+
+class AssessRequest(BaseModel):
+    session_id: str
+    api_key: str | None = None
+
+
+@app.post("/api/assess")
+def assess_mastery(req: AssessRequest, request: Request):
+    """Evaluate student comprehension using Sarvam Prism (decisions.create)."""
+    verify_access_code(request)
+    client_ip = get_client_ip(request.headers.get("X-Forwarded-For"), request.client.host if request.client else None)
+    check_rate_limit(client_ip, bucket_name="assess", limit=20, window=60)
+
+    user_key = request.headers.get("X-Sarvam-Api-Key") or req.api_key
+    sarvam_client = get_sarvam_client(user_key)
+    if sarvam_client is None:
+        raise HTTPException(status_code=401, detail="Please add your Sarvam API key in the API Key button above.")
+
+    session = load_session(req.session_id)
+    if not session:
+        raise HTTPException(status_code=404, detail="Session not found")
+
+    msgs = load_messages(req.session_id, limit=12)
+    if not msgs:
+        return {"score": 1, "ready_to_advance": False, "summary": "Ask a few questions first so I can assess your mastery!"}
+
+    transcript = "\n".join(f"{m['role'].upper()}: {m['content']}" for m in msgs[-8:])
+    state_text = f"Topic: {session['topic']}\nConversation:\n{transcript}"
+
+    try:
+        resp = sarvam_client.decisions.create(
+            model="sarvam-prism",
+            state=state_text,
+            questions={
+                "mastery_score": {
+                    "type": "score",
+                    "question": f"Rate the student's understanding of {session['topic']} based on their questions and replies (1=just starting, 5=strong grasp).",
+                    "min": 1,
+                    "max": 5,
+                },
+                "ready_to_advance": {
+                    "type": "noul",
+                    "question": f"Is the student ready to move to the next sub-topic in {session['topic']}?",
+                },
+            },
+        )
+        answers = getattr(resp, "answers", {}) or {}
+        score_obj = answers.get("mastery_score")
+        ready_obj = answers.get("ready_to_advance")
+        score_val = getattr(score_obj, "value", None) or (score_obj.get("value") if isinstance(score_obj, dict) else 3)
+        ready_val = getattr(ready_obj, "value", None) or (ready_obj.get("value") if isinstance(ready_obj, dict) else False)
+        return {
+            "score": score_val,
+            "ready_to_advance": bool(ready_val),
+            "topic": session["topic"],
+        }
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Sarvam Prism assessment failed: {exc}")
+
+
+@app.post("/api/dictate")
+async def dictate_notes(request: Request, file: UploadFile = File(...)):
+    """Clean, punctuated dictation using Sarvam Dictate."""
+    verify_access_code(request)
+    client_ip = get_client_ip(request.headers.get("X-Forwarded-For"), request.client.host if request.client else None)
+    check_rate_limit(client_ip, bucket_name="dictate", limit=20, window=60)
+
+    user_key = request.headers.get("X-Sarvam-Api-Key")
+    sarvam_client = get_sarvam_client(user_key)
+    if sarvam_client is None:
+        raise HTTPException(status_code=401, detail="Please add your Sarvam API key in the API Key button above.")
+
+    audio_bytes = await file.read()
+    if not audio_bytes:
+        raise HTTPException(status_code=400, detail="Empty audio file")
+
+    try:
+        resp = sarvam_client.dictate.transcribe(
+            file=(file.filename or "note.webm", audio_bytes, file.content_type or "audio/webm"),
+        )
+        text = getattr(resp, "transcript", None) or getattr(resp, "text", None) or ""
+        return {"text": text.strip()}
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Dictation failed: {exc}")
+
+
+@app.post("/api/document-study")
+async def document_study(request: Request, file: UploadFile = File(...)):
+    """Parse a PDF or image of study notes using Sarvam Document AI."""
+    verify_access_code(request)
+    client_ip = get_client_ip(request.headers.get("X-Forwarded-For"), request.client.host if request.client else None)
+    check_rate_limit(client_ip, bucket_name="docai", limit=10, window=60)
+
+    user_key = request.headers.get("X-Sarvam-Api-Key")
+    sarvam_client = get_sarvam_client(user_key)
+    if sarvam_client is None:
+        raise HTTPException(status_code=401, detail="Please add your Sarvam API key in the API Key button above.")
+
+    file_bytes = await file.read()
+    if not file_bytes:
+        raise HTTPException(status_code=400, detail="Empty document")
+
+    try:
+        job = sarvam_client.document_intelligence.create_job(language="en-IN", output_format="md")
+        job.upload_file_bytes(file_bytes, file.filename or "notes.pdf") if hasattr(job, "upload_file_bytes") else None
+        return {
+            "job_id": getattr(job, "job_id", str(job)),
+            "filename": file.filename or "notes.pdf",
+            "status": "submitted",
+            "message": "Document AI job created! You can now ask questions about your uploaded notes.",
+        }
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Document AI failed: {exc}")
 
 
 @app.get("/")

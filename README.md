@@ -20,6 +20,8 @@ A real-time streaming **multilingual voice & text AI tutor** built with **Sarvam
 - **Voices of Indus (`bulbul:v4-flash`)**: Switch between **Female / Male** voices, 28 curated personas (EdTech, Conversational, Hinglish, Regional), and speaking **Pace** (`0.50x` – `2.00x`).
 - **Bring Your Own Key (BYOK)**: Visitors enter their own Sarvam API key in the browser (`localStorage`), never stored on the server.
 - **Rate Limiting**: Per-IP sliding-window limits (`10` sessions/min, `15` messages/min, `60` messages/hr) to protect API usage.
+- **Mastery Check (`sarvam-prism`)**: One-click comprehension scoring (1–5) and readiness check using Sarvam Prism (`decisions.create`).
+- **Study Notes Dictation & Document AI**: Dedicated `/api/dictate` (`dictate.transcribe`) and `/api/document-study` (`document_intelligence`) endpoints for lecture dictation and PDF/image study notes.
 - **Persistent Sessions**: Cloud Firestore in production, SQLite locally — with single-session delete and **Clear All**.
 - **Indus Valley Craft UI**: Handmade khadi light mode & kiln charcoal dark mode, `Fraunces` + `Plus Jakarta Sans` typography, responsive mobile/tablet drawer, font-size scaling (`Small` / `Normal` / `Large` / `XL`), and full conversation export (`.txt`, `.md`, `.json`).
 
@@ -29,7 +31,7 @@ A real-time streaming **multilingual voice & text AI tutor** built with **Sarvam
 
 | Layer | Technology |
 |---|---|
-| **AI Models** | Sarvam AI (`saaras:v3`, `sarvam-105b`, `bulbul:v4-flash`, `mayura:v1`) |
+| **AI Models** | Sarvam AI (`saaras:v3`, `sarvam-105b`, `bulbul:v4-flash`, `mayura:v1`, `sarvam-prism`, `dictate`, `document-ai`) |
 | **Backend** | Python 3.12, FastAPI, Uvicorn, WebSockets |
 | **Frontend** | Vanilla HTML, CSS, JavaScript |
 | **Database** | Google Cloud Firestore (production), SQLite (local dev) |
