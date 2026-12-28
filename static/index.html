@@ -1423,6 +1423,464 @@
       align-items: center;
     }
     .key-input-row input { flex: 1; }
+
+    /* Mode Switcher Bar (Tutor Chat | Study Studio) */
+    .mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 24px;
+      background: var(--bg-deep);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      padding: 3px;
+      border-radius: 999px;
+    }
+
+    .mode-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .mode-tab:hover { color: var(--text); }
+
+    .mode-tab.active {
+      background: var(--surface);
+      color: var(--accent-hover);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .notes-context-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--indigo);
+      background: var(--indigo-soft);
+      border: 1px solid rgba(37, 65, 91, 0.22);
+      max-width: 280px;
+    }
+    .notes-context-pill.show { display: inline-flex; }
+    .notes-context-pill span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .notes-context-pill button {
+      background: transparent;
+      border: none;
+      color: var(--indigo);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.85rem;
+      line-height: 1;
+      padding: 0 2px;
+    }
+
+    /* Study Studio Panel */
+    #studyStudio {
+      display: none;
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 28px 32px;
+      -webkit-overflow-scrolling: touch;
+    }
+    #studyStudio.active { display: block; }
+    #chat.hidden, .controls-wrap.hidden { display: none; }
+
+    .studio-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .studio-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .studio-header h2 {
+      font-family: var(--font-display);
+      font-size: 1.48rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .studio-header p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .studio-subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .studio-subtab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .studio-subtab:hover {
+      background: var(--surface-muted);
+      color: var(--text);
+    }
+
+    .studio-subtab.active {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #fbf7f0;
+    }
+
+    .studio-pane {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .studio-pane.active { display: flex; }
+
+    .studio-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .studio-card-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .studio-card-title h3 {
+      font-family: var(--font-display);
+      font-size: 1.04rem;
+      font-weight: 600;
+    }
+
+    .api-badge {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 500;
+      color: var(--indigo);
+      background: var(--indigo-soft);
+      border: 1px solid rgba(37, 65, 91, 0.2);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .field select,
+    .studio-card textarea {
+      width: 100%;
+      font: inherit;
+      font-size: 0.87rem;
+      color: var(--text);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      outline: none;
+    }
+
+    .field select option {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .studio-card textarea {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.55;
+      font-size: calc(0.9rem * var(--chat-font-scale));
+      background: var(--bg);
+    }
+
+    .studio-card textarea:focus,
+    .field select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(184, 74, 46, 0.14);
+    }
+
+    .dropzone {
+      position: relative;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 14px;
+      padding: 22px 16px;
+      text-align: center;
+      background: var(--bg);
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .dropzone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .dropzone-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+
+    .dropzone-sub {
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .file-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--ochre-soft);
+      border: 1px solid rgba(176, 128, 48, 0.35);
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .studio-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .studio-status {
+      font-size: 0.81rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .studio-status.ok { color: var(--success); }
+    .studio-status.err { color: var(--danger); }
+    .studio-status.busy { color: var(--warning); }
+
+    .target-lang-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .lang-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .lang-check input {
+      width: auto;
+      accent-color: var(--indigo);
+      cursor: pointer;
+    }
+
+    .doc-result-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .doc-result-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+
+    /* Sarvam Prism Mastery Card inside Chat */
+    .prism-card {
+      width: 100%;
+      min-width: 260px;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .prism-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .prism-score-badge {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .prism-score-badge span {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .prism-pill {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--ochre-soft);
+      color: var(--text);
+      border: 1px solid rgba(176, 128, 48, 0.35);
+    }
+
+    .prism-pill.ready {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .prism-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .prism-bar-row {
+      display: grid;
+      grid-template-columns: 82px 1fr 40px;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+    }
+
+    .prism-bar-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      overflow: hidden;
+    }
+
+    .prism-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--indigo), var(--accent));
+    }
+
+    .prism-next {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 0.8rem;
+    }
+
+    .raw-transcript-box {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--surface-muted);
+      border-left: 2.5px solid var(--ochre);
+      padding: 8px 10px;
+      border-radius: 6px;
+    }
+
+    @media (max-width: 900px) {
+      .mode-bar { padding: 7px 12px; }
+      #studyStudio { padding: 14px 12px 24px; }
+      .studio-card { padding: 14px; }
+      .studio-card textarea { font-size: 16px; }
+    }
   </style>
 </head>
 <body>
@@ -1679,6 +2137,319 @@
       </div>
     </header>
 
+    <div class="mode-bar">
+      <div class="mode-tabs" role="tablist" aria-label="Workspace mode">
+        <button type="button" class="mode-tab active" id="tabTutorBtn" role="tab" aria-selected="true">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          <span>Tutor Chat</span>
+        </button>
+        <button type="button" class="mode-tab" id="tabStudioBtn" role="tab" aria-selected="false">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="8" y1="13" x2="16" y2="13" />
+            <line x1="8" y1="17" x2="13" y2="17" />
+          </svg>
+          <span>Study Studio</span>
+        </button>
+      </div>
+      <div class="notes-context-pill" id="notesContextPill" title="Study notes attached to active session">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" style="width:12px;height:12px;" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+        </svg>
+        <span id="notesContextLabel">Study Notes attached</span>
+        <button type="button" id="clearContextNotesBtn" title="Detach notes from session" aria-label="Detach notes">&times;</button>
+      </div>
+    </div>
+
+    <section id="studyStudio" aria-label="Study Studio">
+      <div class="studio-inner">
+        <div class="studio-header">
+          <div>
+            <h2>Indus Study Studio</h2>
+            <p>Scan handwritten notes &amp; PDFs, convert to clean digital notes, dictate lectures, and translate across 22 Indian languages.</p>
+          </div>
+        </div>
+
+        <div class="studio-subtabs" role="tablist" aria-label="Study Studio tools">
+          <button type="button" class="studio-subtab active" data-pane="scanPane">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" /></svg>
+            <span>Scan &amp; Digitize Notes</span>
+          </button>
+          <button type="button" class="studio-subtab" data-pane="translatePane">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8M3.6 15h16.8" /></svg>
+            <span>Translate &amp; Transliterate</span>
+          </button>
+          <button type="button" class="studio-subtab" data-pane="dictatePane">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><line x1="12" y1="19" x2="12" y2="22" /></svg>
+            <span>Dictate Notes</span>
+          </button>
+          <button type="button" class="studio-subtab" data-pane="docTransPane">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><path d="M12 18v-6M9 15l3 3 3-3" /></svg>
+            <span>Translate Full Document</span>
+          </button>
+        </div>
+
+        <!-- PANE 1: Scan & Digitize (Sarvam Document AI + Sarvam 105B) -->
+        <div class="studio-pane active" id="scanPane">
+          <div class="studio-card">
+            <div class="studio-card-title">
+              <h3>Upload Image or PDF of Study Notes</h3>
+              <span class="api-badge">Sarvam Vision · doc_ai.parse</span>
+            </div>
+
+            <div class="dropzone" id="scanDropzone">
+              <input id="scanFileInput" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp" aria-label="Upload image or PDF" />
+              <svg class="icon icon-lg" style="margin:0 auto;color:var(--accent);" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg>
+              <div class="dropzone-title">Drop a textbook page, handwritten note photo, or PDF</div>
+              <div class="dropzone-sub">Supports PNG, JPG, WEBP &amp; PDF (printed, handwritten, or mixed) &middot; up to 20 MB</div>
+              <div id="scanFilePill" style="display:none;" class="file-pill"></div>
+            </div>
+
+            <div class="studio-grid">
+              <div class="field">
+                <label for="scanLangSelect">Document Language</label>
+                <select id="scanLangSelect"></select>
+              </div>
+              <div class="field">
+                <label for="scanTypeSelect">Content Type</label>
+                <select id="scanTypeSelect">
+                  <option value="mixed" selected>Mixed (Printed &amp; Handwritten)</option>
+                  <option value="printed">Printed Textbook / Slides</option>
+                  <option value="handwritten">Handwritten Notebook</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="studio-actions">
+              <button type="button" class="btn btn-primary" id="scanSubmitBtn">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5" /><line x1="12" y1="19" x2="20" y2="19" /></svg>
+                <span>Extract Digital Notes</span>
+              </button>
+              <span class="studio-status" id="scanStatus"></span>
+            </div>
+          </div>
+
+          <div class="studio-card">
+            <div class="studio-card-title">
+              <h3>Extracted &amp; Digital Notes</h3>
+              <span class="api-badge">Editable Markdown · Sarvam 105B</span>
+            </div>
+            <textarea id="scanOutputText" placeholder="Extracted text from your uploaded image or PDF will appear here — or paste raw notes to digitize into structured Markdown, summaries, flashcards, or quizzes."></textarea>
+
+            <div class="studio-grid">
+              <div class="field">
+                <label for="digitizeModeSelect">Digital Conversion Mode</label>
+                <select id="digitizeModeSelect">
+                  <option value="structured_notes" selected>Clean Structured Notes</option>
+                  <option value="summary">Executive Summary</option>
+                  <option value="flashcards">Q&amp;A Flashcards</option>
+                  <option value="quiz">5-Question Practice Quiz</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="digitizeLangSelect">Output Language</label>
+                <select id="digitizeLangSelect"></select>
+              </div>
+            </div>
+
+            <div class="studio-actions">
+              <button type="button" class="btn btn-primary" id="digitizeBtn">Format with Sarvam 105B</button>
+              <button type="button" class="btn btn-secondary" id="scanToTutorBtn">Teach From These Notes</button>
+              <button type="button" class="btn btn-secondary" id="scanToTranslateBtn">Translate Notes</button>
+              <button type="button" class="btn btn-secondary" id="scanListenBtn">Listen</button>
+              <button type="button" class="btn btn-secondary" id="scanDownloadBtn">Download .md</button>
+            </div>
+            <div id="scanAudioWrap"></div>
+            <span class="studio-status" id="digitizeStatus"></span>
+          </div>
+        </div>
+
+        <!-- PANE 2: Translate & Transliterate Study Notes (22 Languages) -->
+        <div class="studio-pane" id="translatePane">
+          <div class="studio-card">
+            <div class="studio-card-title">
+              <h3>Study Notes Translator &amp; Transliterator</h3>
+              <span class="api-badge">Mayura &middot; Sarvam Translate (22 langs)</span>
+            </div>
+
+            <div class="field">
+              <label for="trSourceText">Source Study Notes</label>
+              <textarea id="trSourceText" placeholder="Paste or type study notes in English or any Indian language (long notes are automatically chunked)..."></textarea>
+            </div>
+
+            <div class="studio-grid">
+              <div class="field">
+                <label for="trSourceLang">Source Language</label>
+                <select id="trSourceLang"></select>
+              </div>
+              <div class="field">
+                <label for="trTargetLang">Target Language (22+)</label>
+                <select id="trTargetLang"></select>
+              </div>
+              <div class="field">
+                <label for="trModelSelect">Translation Model</label>
+                <select id="trModelSelect">
+                  <option value="mayura:v1" selected>Mayura v1 (11 langs, styles &amp; Roman)</option>
+                  <option value="sarvam-translate:v1">Sarvam Translate v1 (All 22 Indian langs)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="trModeSelect">Tone / Script (Mayura)</label>
+                <select id="trModeSelect">
+                  <option value="formal" selected>Formal (Academic)</option>
+                  <option value="modern-colloquial">Modern Colloquial</option>
+                  <option value="code-mixed">Code-mixed (Hinglish etc.)</option>
+                  <option value="roman">Transliterated / Roman script</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="studio-actions">
+              <button type="button" class="btn btn-primary" id="trRunBtn">Translate Notes</button>
+              <button type="button" class="btn btn-secondary" id="trDetectBtn">Auto-Detect Language</button>
+              <button type="button" class="btn btn-secondary" id="trTranslitBtn">Transliterate to Roman</button>
+              <span class="studio-status" id="trStatus"></span>
+            </div>
+          </div>
+
+          <div class="studio-card">
+            <div class="studio-card-title">
+              <h3>Translated Output</h3>
+              <span class="api-badge" id="trResultMeta">Ready</span>
+            </div>
+            <textarea id="trOutputText" placeholder="Your translated or transliterated study notes will appear here..."></textarea>
+            <div class="studio-actions">
+              <button type="button" class="btn btn-secondary" id="trListenBtn">Listen (Bulbul v4)</button>
+              <button type="button" class="btn btn-secondary" id="trCopyBtn">Copy</button>
+              <button type="button" class="btn btn-secondary" id="trDownloadBtn">Download .md</button>
+              <button type="button" class="btn btn-secondary" id="trToTutorBtn">Use in Tutor Chat</button>
+            </div>
+            <div id="trAudioWrap"></div>
+          </div>
+        </div>
+
+        <!-- PANE 3: Dictate Digital Notes (Sarvam Dictate) -->
+        <div class="studio-pane" id="dictatePane">
+          <div class="studio-card">
+            <div class="studio-card-title">
+              <h3>Voice-to-Digital Study Notes</h3>
+              <span class="api-badge">Sarvam Dictate</span>
+            </div>
+
+            <div class="studio-grid">
+              <div class="field">
+                <label for="dictateLangSelect">Spoken Language</label>
+                <select id="dictateLangSelect"></select>
+              </div>
+              <div class="field">
+                <label for="dictateModeSelect">Output Script Mode</label>
+                <select id="dictateModeSelect">
+                  <option value="transcribe" selected>Native Script</option>
+                  <option value="codemix">Code-mixed (e.g. Hinglish)</option>
+                  <option value="translit">Roman Script</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="dictateStyleSelect">Note Style Rule</label>
+                <select id="dictateStyleSelect">
+                  <option value="Convert to clean bulleted study notes." selected>Clean Bulleted Study Notes</option>
+                  <option value="Polish into clear, well-punctuated academic paragraphs.">Polished Paragraphs</option>
+                  <option value="Translate to English and format as a concise bulleted study checklist.">Translate to English + Checklist</option>
+                  <option value="Extract key definitions and formulas cleanly.">Key Definitions &amp; Formulas</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="studio-actions">
+              <button type="button" class="btn btn-primary" id="dictateRecBtn">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><line x1="12" y1="19" x2="12" y2="22" /></svg>
+                <span id="dictateRecLabel">Start Dictating</span>
+              </button>
+              <label class="btn btn-secondary" style="position:relative;overflow:hidden;">
+                <span>Upload Audio Clip</span>
+                <input id="dictateFileInput" type="file" accept="audio/*" style="position:absolute;inset:0;opacity:0;cursor:pointer;" />
+              </label>
+              <span class="studio-status" id="dictateStatus"></span>
+            </div>
+
+            <div class="field">
+              <label for="dictateOutputText">Clean Digital Notes</label>
+              <textarea id="dictateOutputText" placeholder="Filler words, pauses, and corrections are cleaned up automatically by Sarvam Dictate..."></textarea>
+            </div>
+            <div class="raw-transcript-box" id="dictateRawBox" style="display:none;"></div>
+
+            <div class="studio-actions">
+              <button type="button" class="btn btn-secondary" id="dictateToTranslateBtn">Send to Translate</button>
+              <button type="button" class="btn btn-secondary" id="dictateToScanBtn">Format with 105B</button>
+              <button type="button" class="btn btn-secondary" id="dictateListenBtn">Listen</button>
+              <button type="button" class="btn btn-secondary" id="dictateDownloadBtn">Download .md</button>
+            </div>
+            <div id="dictateAudioWrap"></div>
+          </div>
+        </div>
+
+        <!-- PANE 4: Whole Document Translation (Layout-preserving) -->
+        <div class="studio-pane" id="docTransPane">
+          <div class="studio-card">
+            <div class="studio-card-title">
+              <h3>Translate Whole Study Document (Keep Layout)</h3>
+              <span class="api-badge">Sarvam Document Translation</span>
+            </div>
+
+            <div class="dropzone" id="docTransDropzone">
+              <input id="docTransFileInput" type="file" accept=".pdf,.docx,.txt,.md,.html,.pptx,.xlsx" aria-label="Upload document for translation" />
+              <svg class="icon icon-lg" style="margin:0 auto;color:var(--indigo);" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="12" y1="18" x2="12" y2="12" /><line x1="9" y1="15" x2="15" y2="15" /></svg>
+              <div class="dropzone-title">Drop a full PDF, DOCX, Markdown, TXT, or PPTX</div>
+              <div class="dropzone-sub">Preserves headings, paragraphs, tables, and images across up to 5 target languages at once</div>
+              <div id="docTransFilePill" style="display:none;" class="file-pill"></div>
+            </div>
+
+            <div class="studio-grid">
+              <div class="field">
+                <label for="docTransSourceLang">Source Language</label>
+                <select id="docTransSourceLang"></select>
+              </div>
+              <div class="field">
+                <label for="docTransGenre">Document Genre</label>
+                <select id="docTransGenre">
+                  <option value="ACADEMIC" selected>Academic / Textbook</option>
+                  <option value="NON_FICTION">Non-Fiction / Guide</option>
+                  <option value="CHILDREN_FICTION">Simple / Kids Story</option>
+                  <option value="LEGAL">Legal / Official</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="docTransFormat">Export Format</label>
+                <select id="docTransFormat">
+                  <option value="pdf" selected>PDF (.pdf)</option>
+                  <option value="docx">Word (.docx)</option>
+                  <option value="md">Markdown (.md)</option>
+                  <option value="txt">Plain Text (.txt)</option>
+                  <option value="html">HTML (.html)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Target Languages (choose up to 5)</label>
+              <div class="target-lang-grid" id="docTransTargetGrid"></div>
+            </div>
+
+            <div class="studio-actions">
+              <button type="button" class="btn btn-primary" id="docTransSubmitBtn">Translate Document</button>
+              <span class="studio-status" id="docTransStatus"></span>
+            </div>
+
+            <div class="doc-result-list" id="docTransResults"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <div id="chat">
       <div class="empty-state">
         <div class="emblem-frame">
@@ -1748,7 +2519,7 @@
       </div>
       <div class="controls-hint">
         <span>Speak naturally or press Enter — kept safe like etched clay.</span>
-        <span>Fair usage: 15 msgs/min &middot; 60/hr &middot; saaras:v3 &middot; sarvam-105b &middot; bulbul:v4-flash</span>
+        <span>saaras:v4 &middot; sarvam-105b &middot; bulbul:v4-flash &middot; prism &middot; doc-ai &middot; dictate &middot; translate</span>
       </div>
     </div>
   </main>
@@ -2302,8 +3073,7 @@
           setStatus(data.detail || `Error ${res.status}`, "error");
           return;
         }
-        const badge = data.ready_to_advance ? "Ready for next topic!" : "Keep practicing!";
-        appendMessage("assistant", `Mastery Check (Sarvam Prism): ${data.score}/5 — ${badge}`, "en-IN");
+        renderPrismCard(data);
         setStatus("Connected", "connected");
       } catch {
         setStatus("Could not run mastery check", "error");
@@ -2311,6 +3081,75 @@
         assessBtn.disabled = false;
       }
     });
+
+    function renderPrismCard(data) {
+      const empty = chat.querySelector(".empty-state");
+      if (empty) empty.remove();
+
+      const row = document.createElement("div");
+      row.className = "msg-row assistant";
+      const sender = document.createElement("div");
+      sender.className = "msg-sender";
+      sender.innerHTML = `${ICONS.tutor}<span>Sarvam Prism · Mastery Check</span>`;
+      row.appendChild(sender);
+
+      const bubble = document.createElement("div");
+      bubble.className = "msg";
+      const card = document.createElement("div");
+      card.className = "prism-card";
+
+      const readyPct = Math.round((data.ready_probability || 0) * 100);
+      const legend = data.legend || { "0": "Beginner", "1": "Developing", "2": "Proficient", "3": "Strong", "4": "Mastery" };
+      const probs = data.probabilities || {};
+
+      let barsHtml = "";
+      for (const idx of ["0", "1", "2", "3", "4"]) {
+        const pct = Math.round((probs[idx] || 0) * 100);
+        barsHtml += `
+          <div class="prism-bar-row">
+            <span>${escapeHtml(legend[idx] || idx)}</span>
+            <div class="prism-bar-track"><div class="prism-bar-fill" style="width:${pct}%"></div></div>
+            <span style="text-align:right;font-family:var(--font-mono);">${pct}%</span>
+          </div>
+        `;
+      }
+
+      const nextPrompts = {
+        review_basics: `Can you explain the basics of ${currentTopic} with a simple everyday analogy?`,
+        practice_example: `Please walk me through a short hands-on example of ${currentTopic}.`,
+        quiz_me: `Quiz me with 3 quick questions on ${currentTopic}, one at a time.`,
+        advance_topic: `I feel ready! Let's move on to the next key concept in ${currentTopic}.`,
+      };
+      const promptText = nextPrompts[data.next_step] || `Give me a quick follow-up question on ${currentTopic}.`;
+
+      card.innerHTML = `
+        <div class="prism-top">
+          <div class="prism-score-badge">${Number(data.score || 1).toFixed(1)} <span>/ 5 · ${escapeHtml(data.level_label || "")}</span></div>
+          <span class="prism-pill ${data.ready_to_advance ? "ready" : ""}">${data.ready_to_advance ? "Ready to advance" : "Keep practicing"} (${readyPct}%)</span>
+        </div>
+        <div class="prism-bars">${barsHtml}</div>
+        <div class="prism-next">
+          <span><strong>Next:</strong> ${escapeHtml(data.next_step_label || "Continue practicing")}</span>
+          <button type="button" class="mini-pill-btn prism-action-btn">Try this &rarr;</button>
+        </div>
+      `;
+      if (data.summary) {
+        const note = document.createElement("div");
+        note.style.fontSize = "0.8rem";
+        note.style.color = "var(--muted)";
+        note.textContent = data.summary;
+        card.appendChild(note);
+      }
+      card.querySelector(".prism-action-btn").onclick = () => {
+        textInput.value = promptText;
+        sendBtn.click();
+      };
+
+      bubble.appendChild(card);
+      row.appendChild(bubble);
+      chat.appendChild(row);
+      chat.scrollTop = chat.scrollHeight;
+    }
 
     const LANG_OPTIONS = [
       ["en-IN", "English"],
@@ -2618,6 +3457,8 @@
       currentTopic = "";
       currentMessages = [];
       lastAssistantFooter = null;
+      lastAssistantBubble = null;
+      notesContextPill.classList.remove("show");
       downloadChatBtn.disabled = true;
       exportMenu.classList.remove("open");
       activeTopic.textContent = "Select or start a lesson";
@@ -2751,6 +3592,7 @@
       lastAssistantFooter = null;
       chat.innerHTML = "";
       closeDrawer();
+      switchWorkspaceMode("tutor");
       await loadSessions();
 
       const res = await apiFetch(`/api/sessions/${id}/messages`);
@@ -2759,6 +3601,7 @@
         return;
       }
       const data = await res.json();
+      updateNotesPill(data.session);
       if (data.messages.length === 0) {
         renderSessionEmpty(topic);
       } else {
@@ -2868,6 +3711,629 @@
         micBtn.title = "Click to record voice";
       }
     };
+
+    // =========================================================================
+    // STUDY STUDIO — Document AI, Digital Notes, 22-Lang Translation, Dictate & Doc Translate
+    // =========================================================================
+    const ALL_LANGS_23 = [
+      ["en-IN", "English"],
+      ["hi-IN", "हिन्दी (Hindi)"],
+      ["bn-IN", "বাংলা (Bengali)"],
+      ["gu-IN", "ગુજરાતી (Gujarati)"],
+      ["kn-IN", "ಕನ್ನಡ (Kannada)"],
+      ["ml-IN", "മലയാളം (Malayalam)"],
+      ["mr-IN", "मराठी (Marathi)"],
+      ["od-IN", "ଓଡ଼ିଆ (Odia)"],
+      ["pa-IN", "ਪੰਜਾਬੀ (Punjabi)"],
+      ["ta-IN", "தமிழ் (Tamil)"],
+      ["te-IN", "తెలుగు (Telugu)"],
+      ["as-IN", "অসমীয়া (Assamese)"],
+      ["brx-IN", "बड़ो (Bodo)"],
+      ["doi-IN", "डोगरी (Dogri)"],
+      ["kok-IN", "कोंकणी (Konkani)"],
+      ["ks-IN", "कॉशुर (Kashmiri)"],
+      ["mai-IN", "मैथिली (Maithili)"],
+      ["mni-IN", "মৈতৈলোন্ (Manipuri)"],
+      ["ne-IN", "नेपाली (Nepali)"],
+      ["sa-IN", "संस्कृतम् (Sanskrit)"],
+      ["sat-IN", "ᱥᱟᱱᱛᱟᱲᱤ (Santali)"],
+      ["sd-IN", "सिन्धी (Sindhi)"],
+      ["ur-IN", "اردو (Urdu)"],
+    ];
+
+    function populateLangSelect(el, list, defaultVal, includeAuto = false) {
+      if (!el) return;
+      el.innerHTML = "";
+      if (includeAuto) {
+        const opt = document.createElement("option");
+        opt.value = "auto";
+        opt.textContent = "Auto-detect";
+        el.appendChild(opt);
+      }
+      for (const [code, label] of list) {
+        const opt = document.createElement("option");
+        opt.value = code;
+        opt.textContent = label;
+        if (code === defaultVal) opt.selected = true;
+        el.appendChild(opt);
+      }
+    }
+
+    populateLangSelect(document.getElementById("scanLangSelect"), ALL_LANGS_23, "en-IN", false);
+    populateLangSelect(document.getElementById("digitizeLangSelect"), ALL_LANGS_23, "en-IN", false);
+    populateLangSelect(document.getElementById("trSourceLang"), ALL_LANGS_23, "auto", true);
+    populateLangSelect(document.getElementById("trTargetLang"), ALL_LANGS_23, "hi-IN", false);
+    populateLangSelect(document.getElementById("dictateLangSelect"), LANG_OPTIONS, "en-IN", true);
+    populateLangSelect(document.getElementById("docTransSourceLang"), ALL_LANGS_23, "en-IN", false);
+
+    // Target language checkboxes for whole document translation
+    const docTransTargetGrid = document.getElementById("docTransTargetGrid");
+    for (const [code, label] of LANG_OPTIONS) {
+      const lbl = document.createElement("label");
+      lbl.className = "lang-check";
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.value = code;
+      if (code === "hi-IN") cb.checked = true;
+      cb.addEventListener("change", () => {
+        const checked = docTransTargetGrid.querySelectorAll("input:checked");
+        if (checked.length > 5) cb.checked = false;
+      });
+      lbl.appendChild(cb);
+      lbl.appendChild(document.createTextNode(label));
+      docTransTargetGrid.appendChild(lbl);
+    }
+
+    // Mode tabs (Tutor Chat | Study Studio)
+    const tabTutorBtn = document.getElementById("tabTutorBtn");
+    const tabStudioBtn = document.getElementById("tabStudioBtn");
+    const studyStudio = document.getElementById("studyStudio");
+    const controlsWrap = document.querySelector(".controls-wrap");
+    const notesContextPill = document.getElementById("notesContextPill");
+    const notesContextLabel = document.getElementById("notesContextLabel");
+    const clearContextNotesBtn = document.getElementById("clearContextNotesBtn");
+
+    function switchWorkspaceMode(mode) {
+      const isStudio = mode === "studio";
+      tabTutorBtn.classList.toggle("active", !isStudio);
+      tabTutorBtn.setAttribute("aria-selected", String(!isStudio));
+      tabStudioBtn.classList.toggle("active", isStudio);
+      tabStudioBtn.setAttribute("aria-selected", String(isStudio));
+      chat.classList.toggle("hidden", isStudio);
+      controlsWrap.classList.toggle("hidden", isStudio);
+      studyStudio.classList.toggle("active", isStudio);
+    }
+
+    tabTutorBtn.addEventListener("click", () => switchWorkspaceMode("tutor"));
+    tabStudioBtn.addEventListener("click", () => switchWorkspaceMode("studio"));
+
+    function updateNotesPill(session) {
+      const hasNotes = Boolean(session && ((session.notes && session.notes.trim()) || session.has_notes));
+      if (hasNotes) {
+        notesContextLabel.textContent = session.notes_title || "Study Notes attached";
+        notesContextPill.classList.add("show");
+      } else {
+        notesContextPill.classList.remove("show");
+      }
+    }
+
+    clearContextNotesBtn.addEventListener("click", async () => {
+      if (!currentSessionId) return;
+      await apiFetch(`/api/sessions/${currentSessionId}/context`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ notes: "", notes_title: "" }),
+      });
+      notesContextPill.classList.remove("show");
+    });
+
+    // Studio subtabs
+    document.querySelectorAll(".studio-subtab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".studio-subtab").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".studio-pane").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        const pane = document.getElementById(btn.dataset.pane);
+        if (pane) pane.classList.add("active");
+      });
+    });
+
+    function openStudioSubtab(paneId) {
+      switchWorkspaceMode("studio");
+      document.querySelector(`.studio-subtab[data-pane="${paneId}"]`)?.click();
+    }
+
+    function setStudioStatus(el, msg, cls = "") {
+      if (!el) return;
+      el.textContent = msg;
+      el.className = cls ? `studio-status ${cls}` : "studio-status";
+    }
+
+    function getSarvamHeaders(isJson = true) {
+      const headers = {};
+      if (isJson) headers["Content-Type"] = "application/json";
+      if (userApiKey) headers["X-Sarvam-Api-Key"] = userApiKey;
+      return headers;
+    }
+
+    function ensureApiKeyForStudio(reason) {
+      if (!userApiKey && !serverKeyConfigured) {
+        showApiKeyModal(reason);
+        return false;
+      }
+      return true;
+    }
+
+    function downloadTextFile(text, filename, mime = "text/markdown;charset=utf-8") {
+      if (!text.trim()) return;
+      const blob = new Blob([text], { type: mime });
+      const url = URL.createObjectURL(blob);
+      triggerDownload(url, filename);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function sendNotesToTutor(notes, title = "Study Notes") {
+      const cleaned = (notes || "").trim();
+      if (!cleaned) return;
+      if (!currentSessionId) {
+        const res = await apiFetch("/api/sessions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            topic: title || "Study Notes Session",
+            notes: cleaned,
+            notes_title: title || "Study Notes",
+          }),
+        });
+        if (!res.ok) return;
+        const session = await res.json();
+        await selectSession(session.id, session.topic);
+      } else {
+        await apiFetch(`/api/sessions/${currentSessionId}/context`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ notes: cleaned, notes_title: title || "Study Notes" }),
+        });
+        updateNotesPill({ has_notes: true, notes_title: title || "Study Notes" });
+        switchWorkspaceMode("tutor");
+      }
+      appendMessage("assistant", `I've loaded "${title}" into this session. Ask me to explain any section, summarize it in another language, or quiz you!`, outputLangSelect.value === "auto" ? "en-IN" : outputLangSelect.value);
+    }
+
+    function setupDropzone(zoneId, inputId, pillId) {
+      const zone = document.getElementById(zoneId);
+      const input = document.getElementById(inputId);
+      const pill = document.getElementById(pillId);
+      const showFile = (file) => {
+        if (!file) { pill.style.display = "none"; return; }
+        const kb = (file.size / 1024).toFixed(1);
+        pill.textContent = `${file.name} (${kb > 1024 ? (kb / 1024).toFixed(2) + " MB" : kb + " KB"})`;
+        pill.style.display = "inline-flex";
+      };
+      input.addEventListener("change", () => showFile(input.files[0]));
+      zone.addEventListener("dragover", (e) => { e.preventDefault(); zone.classList.add("dragover"); });
+      zone.addEventListener("dragleave", () => zone.classList.remove("dragover"));
+      zone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        zone.classList.remove("dragover");
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          input.files = e.dataTransfer.files;
+          showFile(e.dataTransfer.files[0]);
+        }
+      });
+    }
+    setupDropzone("scanDropzone", "scanFileInput", "scanFilePill");
+    setupDropzone("docTransDropzone", "docTransFileInput", "docTransFilePill");
+
+    // --- PANE 1: Scan & Digitize (Sarvam Vision doc_ai.parse + 105B) ---
+    const scanFileInput = document.getElementById("scanFileInput");
+    const scanLangSelect = document.getElementById("scanLangSelect");
+    const scanTypeSelect = document.getElementById("scanTypeSelect");
+    const scanSubmitBtn = document.getElementById("scanSubmitBtn");
+    const scanStatus = document.getElementById("scanStatus");
+    const scanOutputText = document.getElementById("scanOutputText");
+    const digitizeModeSelect = document.getElementById("digitizeModeSelect");
+    const digitizeLangSelect = document.getElementById("digitizeLangSelect");
+    const digitizeBtn = document.getElementById("digitizeBtn");
+    const digitizeStatus = document.getElementById("digitizeStatus");
+    const scanAudioWrap = document.getElementById("scanAudioWrap");
+
+    scanSubmitBtn.addEventListener("click", async () => {
+      if (!ensureApiKeyForStudio("Add your Sarvam API key to scan documents & images.")) return;
+      const file = scanFileInput.files && scanFileInput.files[0];
+      if (!file) {
+        setStudioStatus(scanStatus, "Please choose an image or PDF first.", "err");
+        return;
+      }
+      scanSubmitBtn.disabled = true;
+      setStudioStatus(scanStatus, "Uploading to Sarvam Vision Document AI...", "busy");
+      try {
+        const fd = new FormData();
+        fd.append("file", file);
+        fd.append("language", scanLangSelect.value);
+        fd.append("content_type_hint", scanTypeSelect.value);
+        fd.append("output_format", "md");
+        const res = await apiFetch("/api/doc-ai/parse", {
+          method: "POST",
+          headers: getSarvamHeaders(false),
+          body: fd,
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          setStudioStatus(scanStatus, data.detail || `Error ${res.status}`, "err");
+          return;
+        }
+        const jobId = data.job_id;
+        setStudioStatus(scanStatus, `Processing (${data.status})... polling Sarvam Vision`, "busy");
+        for (let i = 0; i < 36; i++) {
+          await new Promise((r) => setTimeout(r, 3000));
+          const pRes = await apiFetch(`/api/doc-ai/status/${encodeURIComponent(jobId)}`, {
+            headers: getSarvamHeaders(false),
+          });
+          const pData = await pRes.json();
+          if (!pRes.ok) {
+            setStudioStatus(scanStatus, pData.detail || "Polling failed", "err");
+            return;
+          }
+          if (pData.status === "completed" || pData.status === "partially_completed") {
+            scanOutputText.value = pData.markdown || "(No text detected in document.)";
+            setStudioStatus(scanStatus, `Extracted Markdown from ${file.name} (${pData.status}).`, "ok");
+            return;
+          }
+          if (pData.status === "failed" || pData.status === "rejected") {
+            setStudioStatus(scanStatus, `Document AI ${pData.status}: ${pData.error || "Unknown error"}`, "err");
+            return;
+          }
+          setStudioStatus(scanStatus, `Reading document (${pData.status})...`, "busy");
+        }
+        setStudioStatus(scanStatus, "Timed out waiting for Document AI job.", "err");
+      } catch {
+        setStudioStatus(scanStatus, "Network error during Document AI upload.", "err");
+      } finally {
+        scanSubmitBtn.disabled = false;
+      }
+    });
+
+    digitizeBtn.addEventListener("click", async () => {
+      if (!ensureApiKeyForStudio("Add your Sarvam API key to digitize study notes.")) return;
+      const text = scanOutputText.value.trim();
+      if (!text) {
+        setStudioStatus(digitizeStatus, "Scan a file or paste notes above first.", "err");
+        return;
+      }
+      digitizeBtn.disabled = true;
+      setStudioStatus(digitizeStatus, "Formatting with Sarvam 105B...", "busy");
+      try {
+        const res = await apiFetch("/api/notes/digitize", {
+          method: "POST",
+          headers: getSarvamHeaders(true),
+          body: JSON.stringify({
+            text,
+            mode: digitizeModeSelect.value,
+            language_code: digitizeLangSelect.value,
+            title: scanFileInput.files?.[0]?.name || "Study Notes",
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          setStudioStatus(digitizeStatus, data.detail || `Error ${res.status}`, "err");
+          return;
+        }
+        if (!data.content || !data.content.trim()) {
+          setStudioStatus(digitizeStatus, "No formatted notes returned; keeping extracted text.", "err");
+          return;
+        }
+        scanOutputText.value = data.content.trim();
+        setStudioStatus(digitizeStatus, `Converted to ${digitizeModeSelect.options[digitizeModeSelect.selectedIndex].text}.`, "ok");
+      } catch {
+        setStudioStatus(digitizeStatus, "Failed to format notes.", "err");
+      } finally {
+        digitizeBtn.disabled = false;
+      }
+    });
+
+    document.getElementById("scanToTutorBtn").addEventListener("click", () => {
+      const name = scanFileInput.files?.[0]?.name || "Scanned Study Notes";
+      sendNotesToTutor(scanOutputText.value, name);
+    });
+    document.getElementById("scanToTranslateBtn").addEventListener("click", () => {
+      document.getElementById("trSourceText").value = scanOutputText.value;
+      openStudioSubtab("translatePane");
+    });
+    document.getElementById("scanListenBtn").addEventListener("click", async (e) => {
+      const res = await requestOnDemandTTS(scanOutputText.value.trim(), digitizeLangSelect.value, e.currentTarget);
+      if (res) appendInlineAudio(scanAudioWrap, res.audioSrc, true);
+    });
+    document.getElementById("scanDownloadBtn").addEventListener("click", () => {
+      downloadTextFile(scanOutputText.value, `digital-notes-${new Date().toISOString().slice(0, 10)}.md`);
+    });
+
+    // --- PANE 2: Translate & Transliterate (Mayura + Sarvam Translate 22 langs) ---
+    const trSourceText = document.getElementById("trSourceText");
+    const trSourceLang = document.getElementById("trSourceLang");
+    const trTargetLang = document.getElementById("trTargetLang");
+    const trModelSelect = document.getElementById("trModelSelect");
+    const trModeSelect = document.getElementById("trModeSelect");
+    const trStatus = document.getElementById("trStatus");
+    const trResultMeta = document.getElementById("trResultMeta");
+    const trOutputText = document.getElementById("trOutputText");
+    const trAudioWrap = document.getElementById("trAudioWrap");
+
+    document.getElementById("trDetectBtn").addEventListener("click", async () => {
+      if (!ensureApiKeyForStudio("Add your Sarvam API key to detect language.")) return;
+      const text = trSourceText.value.trim();
+      if (!text) return setStudioStatus(trStatus, "Enter some text first.", "err");
+      setStudioStatus(trStatus, "Detecting language...", "busy");
+      try {
+        const res = await apiFetch("/api/identify-language", {
+          method: "POST",
+          headers: getSarvamHeaders(true),
+          body: JSON.stringify({ text }),
+        });
+        const data = await res.json();
+        if (!res.ok) return setStudioStatus(trStatus, data.detail || "Detection failed", "err");
+        trSourceLang.value = data.language_code;
+        setStudioStatus(trStatus, `Detected: ${data.language_name} (${data.language_code})`, "ok");
+      } catch {
+        setStudioStatus(trStatus, "Detection error.", "err");
+      }
+    });
+
+    document.getElementById("trRunBtn").addEventListener("click", async () => {
+      if (!ensureApiKeyForStudio("Add your Sarvam API key to translate study notes.")) return;
+      const text = trSourceText.value.trim();
+      if (!text) return setStudioStatus(trStatus, "Paste or type notes to translate.", "err");
+      const btn = document.getElementById("trRunBtn");
+      btn.disabled = true;
+      setStudioStatus(trStatus, "Translating study notes...", "busy");
+      try {
+        const selectedMode = trModeSelect.value;
+        const body = {
+          text,
+          source_language_code: trSourceLang.value,
+          target_language_code: trTargetLang.value,
+          model: trModelSelect.value,
+          mode: selectedMode === "roman" ? "formal" : selectedMode,
+          output_script: selectedMode === "roman" ? "roman" : undefined,
+        };
+        const res = await apiFetch("/api/translate", {
+          method: "POST",
+          headers: getSarvamHeaders(true),
+          body: JSON.stringify(body),
+        });
+        const data = await res.json();
+        if (!res.ok) return setStudioStatus(trStatus, data.detail || "Translation failed", "err");
+        trOutputText.value = data.translated_text || "";
+        trResultMeta.textContent = `${data.model} · ${data.source_language_code} → ${data.target_language_code}`;
+        setStudioStatus(trStatus, `Translated in ${data.chunks} chunk(s).`, "ok");
+      } catch {
+        setStudioStatus(trStatus, "Translation network error.", "err");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("trTranslitBtn").addEventListener("click", async () => {
+      if (!ensureApiKeyForStudio("Add your Sarvam API key to transliterate text.")) return;
+      const text = (trOutputText.value.trim() || trSourceText.value.trim());
+      if (!text) return setStudioStatus(trStatus, "Enter text to transliterate.", "err");
+      setStudioStatus(trStatus, "Transliterating to Roman script...", "busy");
+      try {
+        const res = await apiFetch("/api/transliterate", {
+          method: "POST",
+          headers: getSarvamHeaders(true),
+          body: JSON.stringify({
+            text,
+            source_language_code: trOutputText.value.trim() ? trTargetLang.value : trSourceLang.value,
+            target_language_code: "en-IN",
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) return setStudioStatus(trStatus, data.detail || "Transliteration failed", "err");
+        trOutputText.value = data.transliterated_text || "";
+        trResultMeta.textContent = "Transliterated → Roman script";
+        setStudioStatus(trStatus, "Transliteration complete.", "ok");
+      } catch {
+        setStudioStatus(trStatus, "Transliteration error.", "err");
+      }
+    });
+
+    document.getElementById("trListenBtn").addEventListener("click", async (e) => {
+      const lang = TTS_SUPPORTED_SET.has(trTargetLang.value) ? trTargetLang.value : "en-IN";
+      const res = await requestOnDemandTTS(trOutputText.value.trim(), lang, e.currentTarget);
+      if (res) appendInlineAudio(trAudioWrap, res.audioSrc, true);
+    });
+    const TTS_SUPPORTED_SET = new Set(LANG_OPTIONS.map(([c]) => c));
+
+    document.getElementById("trCopyBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText(trOutputText.value).then(() => setStudioStatus(trStatus, "Copied to clipboard!", "ok")).catch(() => {});
+    });
+    document.getElementById("trDownloadBtn").addEventListener("click", () => {
+      downloadTextFile(trOutputText.value, `translated-notes-${trTargetLang.value}.md`);
+    });
+    document.getElementById("trToTutorBtn").addEventListener("click", () => {
+      sendNotesToTutor(trOutputText.value, `Translated Notes (${trTargetLang.value})`);
+    });
+
+    // --- PANE 3: Sarvam Dictate (Voice-to-Clean-Digital-Notes) ---
+    const dictateRecBtn = document.getElementById("dictateRecBtn");
+    const dictateRecLabel = document.getElementById("dictateRecLabel");
+    const dictateFileInput = document.getElementById("dictateFileInput");
+    const dictateLangSelect = document.getElementById("dictateLangSelect");
+    const dictateModeSelect = document.getElementById("dictateModeSelect");
+    const dictateStyleSelect = document.getElementById("dictateStyleSelect");
+    const dictateStatus = document.getElementById("dictateStatus");
+    const dictateOutputText = document.getElementById("dictateOutputText");
+    const dictateRawBox = document.getElementById("dictateRawBox");
+    const dictateAudioWrap = document.getElementById("dictateAudioWrap");
+    let dictateRecorder = null;
+    let dictateChunks = [];
+    let isDictating = false;
+
+    async function submitDictateFile(fileOrBlob, filename) {
+      if (!ensureApiKeyForStudio("Add your Sarvam API key to dictate study notes.")) return;
+      setStudioStatus(dictateStatus, "Polishing speech into digital notes (Sarvam Dictate)...", "busy");
+      try {
+        const fd = new FormData();
+        fd.append("file", fileOrBlob, filename);
+        fd.append("language_code", dictateLangSelect.value);
+        fd.append("mode", dictateModeSelect.value);
+        fd.append("style_rules", dictateStyleSelect.value);
+        const res = await apiFetch("/api/dictate", {
+          method: "POST",
+          headers: getSarvamHeaders(false),
+          body: fd,
+        });
+        const data = await res.json();
+        if (!res.ok) return setStudioStatus(dictateStatus, data.detail || "Dictation failed", "err");
+        dictateOutputText.value = data.text || data.transcript || "";
+        if (data.transcript && data.transcript !== data.text) {
+          dictateRawBox.textContent = `Raw transcript: ${data.transcript}`;
+          dictateRawBox.style.display = "block";
+        } else {
+          dictateRawBox.style.display = "none";
+        }
+        setStudioStatus(dictateStatus, "Digital notes ready!", "ok");
+      } catch {
+        setStudioStatus(dictateStatus, "Dictation network error.", "err");
+      }
+    }
+
+    dictateRecBtn.addEventListener("click", async () => {
+      if (!isDictating) {
+        if (!ensureApiKeyForStudio("Add your Sarvam API key to dictate study notes.")) return;
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          dictateRecorder = new MediaRecorder(stream, { mimeType: "audio/webm" });
+          dictateChunks = [];
+          dictateRecorder.ondataavailable = (e) => { if (e.data.size > 0) dictateChunks.push(e.data); };
+          dictateRecorder.onstop = async () => {
+            const blob = new Blob(dictateChunks, { type: "audio/webm" });
+            stream.getTracks().forEach((t) => t.stop());
+            await submitDictateFile(blob, "dictation.webm");
+          };
+          dictateRecorder.start();
+          isDictating = true;
+          dictateRecLabel.textContent = "Stop Dictating";
+          setStudioStatus(dictateStatus, "Listening... speak clearly, then click Stop.", "busy");
+        } catch {
+          setStudioStatus(dictateStatus, "Microphone access denied.", "err");
+        }
+      } else {
+        dictateRecorder.stop();
+        isDictating = false;
+        dictateRecLabel.textContent = "Start Dictating";
+      }
+    });
+
+    dictateFileInput.addEventListener("change", () => {
+      const f = dictateFileInput.files?.[0];
+      if (f) submitDictateFile(f, f.name);
+    });
+
+    document.getElementById("dictateToTranslateBtn").addEventListener("click", () => {
+      trSourceText.value = dictateOutputText.value;
+      openStudioSubtab("translatePane");
+    });
+    document.getElementById("dictateToScanBtn").addEventListener("click", () => {
+      scanOutputText.value = dictateOutputText.value;
+      openStudioSubtab("scanPane");
+    });
+    document.getElementById("dictateListenBtn").addEventListener("click", async (e) => {
+      const lang = TTS_SUPPORTED_SET.has(dictateLangSelect.value) ? dictateLangSelect.value : "en-IN";
+      const res = await requestOnDemandTTS(dictateOutputText.value.trim(), lang, e.currentTarget);
+      if (res) appendInlineAudio(dictateAudioWrap, res.audioSrc, true);
+    });
+    document.getElementById("dictateDownloadBtn").addEventListener("click", () => {
+      downloadTextFile(dictateOutputText.value, `dictated-notes-${new Date().toISOString().slice(0, 10)}.md`);
+    });
+
+    // --- PANE 4: Whole Document Translation (Layout-preserving) ---
+    const docTransFileInput = document.getElementById("docTransFileInput");
+    const docTransSourceLang = document.getElementById("docTransSourceLang");
+    const docTransGenre = document.getElementById("docTransGenre");
+    const docTransFormat = document.getElementById("docTransFormat");
+    const docTransSubmitBtn = document.getElementById("docTransSubmitBtn");
+    const docTransStatus = document.getElementById("docTransStatus");
+    const docTransResults = document.getElementById("docTransResults");
+
+    docTransSubmitBtn.addEventListener("click", async () => {
+      if (!ensureApiKeyForStudio("Add your Sarvam API key to translate full documents.")) return;
+      const file = docTransFileInput.files?.[0];
+      if (!file) return setStudioStatus(docTransStatus, "Please upload a document first.", "err");
+      const targets = Array.from(docTransTargetGrid.querySelectorAll("input:checked")).map((i) => i.value);
+      if (!targets.length) return setStudioStatus(docTransStatus, "Pick at least one target language.", "err");
+
+      docTransSubmitBtn.disabled = true;
+      docTransResults.innerHTML = "";
+      setStudioStatus(docTransStatus, "Uploading document to Sarvam Document Translation...", "busy");
+      try {
+        const fd = new FormData();
+        fd.append("file", file);
+        fd.append("source_language_code", docTransSourceLang.value);
+        fd.append("target_language_codes", targets.join(","));
+        fd.append("genre", docTransGenre.value);
+        const res = await apiFetch("/api/document-translate", {
+          method: "POST",
+          headers: getSarvamHeaders(false),
+          body: fd,
+        });
+        const data = await res.json();
+        if (!res.ok) return setStudioStatus(docTransStatus, data.detail || "Upload failed", "err");
+        const jobId = data.job_id;
+        const fmt = docTransFormat.value;
+        setStudioStatus(docTransStatus, `Job started (${jobId.slice(0, 8)}...) — translating layout...`, "busy");
+
+        for (let i = 0; i < 40; i++) {
+          await new Promise((r) => setTimeout(r, 8000));
+          const pRes = await apiFetch(`/api/document-translate/${encodeURIComponent(jobId)}/status?format=${encodeURIComponent(fmt)}`, {
+            headers: getSarvamHeaders(false),
+          });
+          const pData = await pRes.json();
+          if (!pRes.ok) return setStudioStatus(docTransStatus, pData.detail || "Status error", "err");
+
+          docTransResults.innerHTML = "";
+          for (const t of (pData.translations || [])) {
+            const row = document.createElement("div");
+            row.className = "doc-result-row";
+            const info = document.createElement("span");
+            info.innerHTML = `<strong>${escapeHtml(t.language_name)}</strong> (${escapeHtml(t.language_code)}) — ${escapeHtml(t.state)}`;
+            row.appendChild(info);
+            if (t.download_url) {
+              const link = document.createElement("a");
+              link.href = t.download_url;
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+              link.className = "btn btn-primary";
+              link.style.padding = "6px 12px";
+              link.style.fontSize = "0.78rem";
+              link.style.textDecoration = "none";
+              link.textContent = `Download .${fmt}`;
+              row.appendChild(link);
+            }
+            docTransResults.appendChild(row);
+          }
+
+          if (pData.job_state === "Completed" || pData.job_state === "PartiallyCompleted") {
+            const allExported = (pData.translations || []).every((t) => t.state !== "Completed" || t.download_url || t.export_state === "Failed");
+            if (allExported) {
+              setStudioStatus(docTransStatus, `Document translation ${pData.job_state}!`, "ok");
+              return;
+            }
+          }
+          if (pData.job_state === "Failed") {
+            setStudioStatus(docTransStatus, `Translation failed: ${pData.error_message || "Unknown error"}`, "err");
+            return;
+          }
+          setStudioStatus(docTransStatus, `Translating (${pData.job_state})...`, "busy");
+        }
+        setStudioStatus(docTransStatus, "Still processing — check back shortly.", "busy");
+      } catch {
+        setStudioStatus(docTransStatus, "Network error during document translation.", "err");
+      } finally {
+        docTransSubmitBtn.disabled = false;
+      }
+    });
 
     async function bootstrap() {
       try {

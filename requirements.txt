@@ -4,3 +4,4 @@ python-dotenv
 sarvamai
 google-cloud-firestore
 python-multipart
+httpx
